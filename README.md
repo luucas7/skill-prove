@@ -1,23 +1,36 @@
 # skill-prove
 
-Form a hypothesis about a skill edit, compare the baseline and candidate in isolated workspaces, and check the results mechanically and with a blinded judge. Record a decision and the evidence that supports it.
+Did the skill edit improve the result, reduce tool calls, or save tokens?
 
-## Structure
+skill-prove is an agent skill for testing a proposed skill edit in a blinded A/B trial. It compares the baseline and candidate on the same task in isolated workspaces and records whether the change met the bar you set before the trial.
 
-- `skills/skill-prove/SKILL.md` — 7-step workflow from hypothesis to retrospective
-- `skills/skill-prove/RUBRIC.md` — hard vetoes, 30-point rubric, anti-bias rules, and blinded judge prompt
-- `skills/skill-prove/RETROSPECTIVE.md` — results table, reporting conventions, and limits of the comparison
-- `skills/skill-prove/scripts/sandbox.py` — isolated sanitized A/B workspace builder, dirty-tree verifier, hidden-probe runner, and blinded diff exporter
-- `skills/skill-prove/scripts/audit_transcripts.py` — transcript metrics extractor (turns, tool calls, failures, tracebacks, tokens, latency, skill files read, contamination leaks)
+## How it works
+
+**Define → draft → approve → run → judge → report.** Agree on the task, pass criteria, and run budget before launching workers. Two fresh agents test the two versions. Mechanical checks and a blinded judge assess the results, and the retrospective reports quality, turns, tool calls, token use, and wall time.
 
 ## Install
 
+Authenticate Git to GitHub with an account that has access to this repository.
+
 ```bash
-ln -s /home/lucas/Documents/skill-prove/skills/skill-prove ~/.agents/skills/skill-prove
+npx skills add luucas7/skill-prove -g
 ```
+
+The trial scripts use Python 3 and Git. Live trials need a runtime that can launch fresh workers and a separate judge.
+
+## Usage
+
+In Codex, invoke `$skill-prove` with the skill and the change you want to test.
+
+```text
+Use $skill-prove to test whether moving the examples into a reference file
+saves input tokens while preserving output quality. Use the same task for both versions.
+```
+
+Use `/skill-prove` in clients that expose skills as slash commands. The [workflow](skills/skill-prove/SKILL.md), [judging rubric](skills/skill-prove/RUBRIC.md), and [retrospective template](skills/skill-prove/RETROSPECTIVE.md) describe the evidence each trial produces.
 
 ## Verify locally
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
+python3 -B -m unittest discover -s tests -v
 ```

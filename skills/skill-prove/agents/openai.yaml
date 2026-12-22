@@ -1,0 +1,4 @@
+interface:
+  display_name: "skill-prove"
+  short_description: "Test skill edits with blinded A/B trials"
+  default_prompt: "Use $skill-prove to compare a proposed skill edit with its baseline on the same task."
