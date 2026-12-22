@@ -1,11 +1,12 @@
 # skill-prove
 
-Evidence-based improvement loop for agent skills: formulate a refutable hypothesis, test the unmodified baseline against your candidate change in isolated blinded workspaces, grade mechanically + with a blinded adversarial judge, then **PROMOTE**, **HARDEN**, or **REJECT** the edit.
+Form a hypothesis about a skill edit, compare the baseline and candidate in isolated workspaces, and check the results mechanically and with a blinded judge. Record a decision and the evidence that supports it.
 
 ## Structure
 
-- `skills/skill-prove/SKILL.md` — 6-step prove-it-or-drop-it workflow
+- `skills/skill-prove/SKILL.md` — 7-step workflow from hypothesis to retrospective
 - `skills/skill-prove/RUBRIC.md` — hard vetoes, 30-point rubric, anti-bias rules, and blinded judge prompt
+- `skills/skill-prove/RETROSPECTIVE.md` — results table, reporting conventions, and limits of the comparison
 - `skills/skill-prove/scripts/sandbox.py` — isolated sanitized A/B workspace builder, dirty-tree verifier, hidden-probe runner, and blinded diff exporter
 - `skills/skill-prove/scripts/audit_transcripts.py` — transcript metrics extractor (turns, tool calls, failures, tracebacks, tokens, latency, skill files read, contamination leaks)
 

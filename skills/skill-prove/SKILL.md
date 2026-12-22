@@ -43,7 +43,11 @@ Let `<skill-root>` be the directory containing this `SKILL.md`.
    - Run `scripts/audit_transcripts.py` on both transcripts to extract turns, tool calls, failed calls, Python tracebacks, prompt/cache/output tokens, wall-clock duration, skill files actually opened, and any contamination leaks.
    - Launch one fresh read-only **blinded adversarial judge** (stronger or cross-vendor model) with ONLY the sanitized `Run Alpha` / `Run Beta` evidence and [RUBRIC.md](RUBRIC.md). Swap Alpha/Beta presentation order on a second pass when the margin is `<= 2` points; treat order flips as inconclusive.
    - Unblind using `kit/PRIVATE_KEY.md` only after the judge's verdict, then act on the pre-registered rule:
-     - **PROMOTE**: report the before/after table and ask whether to commit/push.
+     - **PROMOTE**: retain the candidate and ask whether to commit/push.
      - **HARDEN**: when the judge exposes a concrete bypass or structural flaw, fix it in code/contracts rather than prose and re-run a clean paired round.
      - **REJECT**: revert the candidate hunks cleanly (or leave explicitly rejected) and report the real bottleneck surfaced by the traces.
-   - **Completion criterion:** mechanical scorecard, transcript audit, blinded judge verdict, unblinded decision (`PROMOTE` / `HARDEN` / `REJECT`), and concise next step are delivered to the user.
+     - **INCONCLUSIVE**: record what could have driven the outcome and identify a controlled follow-up.
+   - **Completion criterion:** mechanical scorecard, transcript audit, and blinded verdict are recorded, and the pre-registered decision is applied.
+
+7. **Write the retrospective.** After unblinding, use [RETROSPECTIVE.md](RETROSPECTIVE.md) to write `kit/RETROSPECTIVE.md` and share the decision and metrics table. For an offline stop, record which checks ran and mark live measures unavailable.
+   - **Completion criterion:** the user gets a before/after table, any confound that affects the conclusion, and links to the supporting artifacts.
